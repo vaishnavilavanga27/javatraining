@@ -1,0 +1,26 @@
+thread 
+Thread thread=new Thread(() ->System.out.println("running in thread")
+3.event listener
+button.addActionListener(e-> System.out.println("button clicked"));
+
+syntax:(parameters)-> expression
+1.no parameters
+System.out.println("hello");
+
+multiple statements (must use curly braces)
+(a,b) -> {
+	int sum =a+b;
+	System.out.println("sum:"+sum);
+	return sum;
+};
+
+..........Streamss.............
+import java.util.*;
+import java.util.stream.*;
+
+public class StreamBasics {
+	public static void main(String[] args) {
+ 	List<Integer> numbers =Arrays.asList(1,2,3,4,5,6,7,8,9,10);
+	1.filter()-keep only elemnts that match  condition	
+	2.map()-transform each element
+	3.collect()-collect results into a collection

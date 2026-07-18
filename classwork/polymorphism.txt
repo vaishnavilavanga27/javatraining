@@ -1,0 +1,377 @@
+=========================================================
+            POLYMORPHIC ARRAY IN JAVA
+=========================================================
+
+Definition
+----------
+A Polymorphic Array is an array of parent class references
+that stores objects of different child classes.
+
+Since every child class IS-A parent class, one array can
+store multiple child objects.
+
+This demonstrates Runtime Polymorphism.
+
+=========================================================
+WHY DO WE USE POLYMORPHIC ARRAY?
+=========================================================
+
+Without Polymorphic Array
+
+Car c = new Car();
+Bike b = new Bike();
+Bus bs = new Bus();
+
+Need separate variables.
+
+--------------------------------------
+
+With Polymorphic Array
+
+Vehicle[] vehicles = {
+    new Car(),
+    new Bike(),
+    new Bus()
+};
+
+One array stores different objects.
+
+=========================================================
+REAL-LIFE BUSINESS EXAMPLE
+=========================================================
+
+Application : Employee Management System
+
+Employee[]
+
+Manager
+
+Developer
+
+Tester
+
+HR
+
+Store all employees in one array and process them using
+the same method.
+
+=========================================================
+REAL-LIFE NORMAL EXAMPLE
+=========================================================
+
+Vehicle[]
+
+Car
+
+Bike
+
+Bus
+
+Truck
+
+All stored in one array.
+
+=========================================================
+PROGRAM
+=========================================================
+
+```java
+class Vehicle {
+
+    void start() {
+        System.out.println("Vehicle is Starting");
+    }
+
+}
+
+class Car extends Vehicle {
+
+    @Override
+    void start() {
+        System.out.println("Car Starts with Push Button");
+    }
+
+}
+
+class Bike extends Vehicle {
+
+    @Override
+    void start() {
+        System.out.println("Bike Starts with Self Start");
+    }
+
+}
+
+class Bus extends Vehicle {
+
+    @Override
+    void start() {
+        System.out.println("Bus Starts with Air Ignition");
+    }
+
+}
+
+public class PolymorphicArrayDemo {
+
+    public static void main(String[] args) {
+
+        Vehicle vehicles[] = {
+
+            new Car(),
+            new Bike(),
+            new Bus()
+
+        };
+
+        System.out.println("Vehicle Operations\n");
+
+        for (Vehicle v : vehicles) {
+
+            v.start();
+
+        }
+
+    }
+
+}
+```
+
+=========================================================
+OUTPUT
+=========================================================
+
+Vehicle Operations
+
+Car Starts with Push Button
+
+Bike Starts with Self Start
+
+Bus Starts with Air Ignition
+
+=========================================================
+FLOW
+=========================================================
+
+Vehicle[]
+
+      │
+
+      ├────────► Car Object
+
+      │
+
+      ├────────► Bike Object
+
+      │
+
+      └────────► Bus Object
+
+             │
+
+             ▼
+
+       for-each loop
+
+             │
+
+             ▼
+
+         v.start()
+
+             │
+
+     Runtime decides
+
+             │
+
+             ▼
+
+Car.start()
+
+Bike.start()
+
+Bus.start()
+
+=========================================================
+HOW DOES IT WORK?
+=========================================================
+
+Step 1
+
+Vehicle is the Parent Class.
+
+Step 2
+
+Car, Bike and Bus inherit Vehicle.
+
+Step 3
+
+Vehicle[] can store any child object because
+
+Car IS-A Vehicle
+
+Bike IS-A Vehicle
+
+Bus IS-A Vehicle
+
+Step 4
+
+When
+
+v.start();
+
+is executed,
+
+Java checks the actual object stored inside v.
+
+If object is Car
+
+↓
+
+Car's start() executes.
+
+If object is Bike
+
+↓
+
+Bike's start() executes.
+
+If object is Bus
+
+↓
+
+Bus's start() executes.
+
+This is Runtime Polymorphism.
+
+=========================================================
+WHERE IS POLYMORPHIC ARRAY USED?
+=========================================================
+
+✔ Employee Management System
+
+Employee[]
+Manager
+Developer
+Tester
+
+--------------------------------
+
+✔ Hospital Management
+
+Patient[]
+OPPatient
+IPPatient
+EmergencyPatient
+
+--------------------------------
+
+✔ Banking System
+
+Account[]
+SavingsAccount
+CurrentAccount
+LoanAccount
+
+--------------------------------
+
+✔ Notification System
+
+Notification[]
+Email
+SMS
+PushNotification
+
+--------------------------------
+
+✔ Payment Gateway
+
+Payment[]
+UPI
+CreditCard
+DebitCard
+Wallet
+
+--------------------------------
+
+✔ Food Delivery
+
+Delivery[]
+Bike
+Drone
+Robot
+
+--------------------------------
+
+✔ University Management
+
+Person[]
+Student
+Faculty
+Staff
+
+--------------------------------
+
+✔ Vehicle Management
+
+Vehicle[]
+Car
+Bike
+Truck
+Bus
+
+=========================================================
+ADVANTAGES
+=========================================================
+
+✔ One array stores different objects.
+
+✔ Reduces code.
+
+✔ Easy to maintain.
+
+✔ Supports Runtime Polymorphism.
+
+✔ Makes programs flexible.
+
+✔ Easy to add new child classes.
+
+=========================================================
+INTERVIEW / VIVA DEFINITION
+=========================================================
+
+"A Polymorphic Array is an array of parent class references
+that stores objects of multiple child classes. It is mainly
+used to achieve Runtime Polymorphism and process different
+objects using a single array."
+
+=========================================================
+EASY TRICK TO REMEMBER
+=========================================================
+
+Imagine a Parking Lot
+
+Vehicle[] Parking =
+
+Car
+
+Bike
+
+Bus
+
+Truck
+
+All are different vehicles,
+
+but all are stored in one parking area.
+
+The parking area is the Parent Array.
+
+Each vehicle behaves differently when started.
+
+This is exactly how a Polymorphic Array works.
+
+=========================================================
+
+
+
